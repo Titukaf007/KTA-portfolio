@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin — Kafewo Ajiguabom Titus</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<main class="wrap">
+
+<section class="pg" id="pg-signin"><div class="auth"><span class="mono">Owner access</span><h1>Sign in</h1>
+<form class="fm" id="f-signin"><label>Email<input name="email" type="email" required autocomplete="username" maxlength="120"></label><label>Password<input name="password" type="password" required autocomplete="current-password" maxlength="200"></label><button class="btn" type="submit" id="b-signin">Sign in</button><a class="lnk" href="#forgot">Forgot password?</a><a class="lnk" id="demo-a" href="#dash" hidden>Preview the dashboard →</a><p class="msg" id="m-signin" role="status"></p></form></div></section>
+
+<section class="pg" id="pg-forgot"><div class="auth"><a class="lnk" href="#signin">← Back to sign in</a><h1>Forgot password</h1>
+<form class="fm" id="f-forgot"><label>Email<input name="email" type="email" required autocomplete="username" maxlength="120"></label><button class="btn" type="submit">Send reset link</button><p class="msg" id="m-forgot" role="status"></p></form></div></section>
+
+<section class="pg" id="pg-reset"><div class="auth"><span class="mono">Account recovery</span><h1>New password</h1>
+<form class="fm" id="f-reset"><label>New password<input name="password" type="password" required minlength="12" autocomplete="new-password" maxlength="200" data-meter="m1"></label><div class="meter"><i id="m1"></i></div><p class="hint">At least 12 characters with upper and lower case, a number and a symbol.</p><label>Confirm password<input name="confirm" type="password" required minlength="12" autocomplete="new-password" maxlength="200"></label><button class="btn" type="submit">Update password</button><p class="msg" id="m-reset" role="status"></p></form></div></section>
+
+<section class="pg" id="pg-mfa"><div class="auth"><span class="mono">Two-step login</span><h1>Enter your code</h1>
+<form class="fm" id="f-mfa"><p class="hint">Open your authenticator app and enter the 6-digit code.</p><label>Code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label><button class="btn" type="submit" id="b-mfa">Verify</button><a class="lnk" href="#signin" id="mfa-out">Cancel and sign out</a><p class="msg" id="m-mfa-login" role="status"></p></form></div></section>
+
+<section class="pg" id="pg-dash">
+<div class="top"><div><span class="mono" id="who">Owner dashboard</span><h1>Dashboard</h1></div><div class="rowb"><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener noreferrer">View site ↗</a><button class="btn ghost sm" id="so" type="button">Sign out</button></div></div>
+<p class="banner" id="banner" hidden>Preview mode — Supabase isn’t connected, so nothing here is saved or uploaded. Add your URL and anon key in <b>SB_CFG</b> near the end of this file to go live.</p>
+<p class="banner bad" id="lockb" hidden>Two-step login is required before you can edit. Set it up in the Security section.</p>
+<div class="shell"><nav class="nv" id="nv" aria-label="Sections"></nav><div id="panels"></div></div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
